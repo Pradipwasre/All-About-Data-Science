@@ -24,19 +24,21 @@ An Artificial Neural Network is a model made of connected neurons. It learns pat
 **Diagram: The network**
 
 ```text
-   INPUT LAYER        HIDDEN LAYER        OUTPUT LAYER
+ INPUT LAYER        HIDDEN LAYER 1      HIDDEN LAYER 2      OUTPUT LAYER
+                         (H1)                (H2)
 
-   (area) ----------.
-                     \----> (h1) -----.
-   (bhk)  -----------X                 \
-                     /----> (h2) -------+----> (price)
-   (age)  -----------X                 /
-                     \----> (h3) -----'
-   (parking) -------'
+ [  area   ]        [ Neuron 1  ]       [ Neuron 1  ]
+ [  bhk    ]        [ Neuron 2  ]       [ Neuron 2  ]
+ [  age    ]  ===>  [ Neuron 3  ]  ===> [ Neuron 3  ]  ===>  [ price ]
+ [  ...    ]        [    ...    ]       [    ...    ]
+ [ parking ]        [ Neuron 64 ]       [ Neuron 32 ]
 
-   Every input connects to every hidden neuron.
-   Our model: 15 inputs -> 64 -> 32 -> 1
+ 15 inputs           64 neurons          32 neurons          1 output
 ```
+
+- **Column** = one layer (H1 is hidden layer 1, H2 is hidden layer 2).
+- **Box inside a column** = one neuron.
+- **===>** means every item on the left connects to every neuron on the right.
 
 **Q4. What is a neuron?**
 A small unit that does two things:
